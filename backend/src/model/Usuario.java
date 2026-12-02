@@ -32,4 +32,3 @@ public class Usuario {
         System.out.println("Sistema acessado por " + nome);
     }
 }
-

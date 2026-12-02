@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movimentações - Lumière Beauty</title>
+
+    <link rel="stylesheet" href="RegistroEstoquista.css">
+</head>
+
+<body>
+
+    <main class="tela">
+
+        <!-- Menu lateral -->
+        <aside class="menu">
+
+            <div class="logo">
+                <img src="../../imagens/logo-lumiere.png" alt="Lumière Beauty">
+            </div>
+
+            <nav>
+                <a href="RegistroEstoquista.html" class="ativo">
+                    Movimentações
+                </a>
+            </nav>
+
+            <div class="usuario">
+                <p id="usuario-info">Olá, Estoquista</p>
+
+                <button type="button" id="btn-sair">
+                    Sair
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <section class="conteudo">
+
+            <header class="cabecalho">
+                <h1>Registro de movimentações</h1>
+                <p>Registre entradas e saídas dos produtos do estoque.</p>
+            </header>
+
+            <!-- Formulário de movimentação -->
+            <section class="formulario-area">
+
+                <h2>Nova movimentação</h2>
+
+                <form id="formMovimentacao">
+
+                    <div class="campo">
+                        <label for="produto">Produto</label>
+
+                        <select id="produto" name="produto" required>
+                            <option value="">Selecione um produto</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo de movimentação</label>
+
+                        <select id="tipo" name="tipo" required>
+                            <option value="">Selecione</option>
+                            <option value="ENTRADA">Entrada</option>
+                            <option value="SAIDA">Saída</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="quantidade">Quantidade</label>
+
+                        <input
+                            type="number"
+                            id="quantidade"
+                            name="quantidade"
+                            min="1"
+                            placeholder="Digite a quantidade"
+                            required>
+                    </div>
+
+                    <button type="submit" class="botao-registrar">
+                        Registrar movimentação
+                    </button>
+
+                    <p id="mensagem" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Histórico de movimentações -->
+            <section class="historico-area">
+
+                <h2>Histórico de movimentações</h2>
+
+                <!-- Filtros -->
+                <div class="barra">
+
+                    <div class="abas">
+                        <button type="button" class="aba ativo" data-tipo="TODAS">
+                            Todas
+                        </button>
+
+                        <button type="button" class="aba" data-tipo="ENTRADA">
+                            Entradas
+                        </button>
+
+                        <button type="button" class="aba" data-tipo="SAIDA">
+                            Saídas
+                        </button>
+                    </div>
+
+                    <div class="busca">
+                        <input
+                            type="text"
+                            id="pesquisa"
+                            placeholder="Pesquisar produto...">
+                    </div>
+
+                </div>
+
+                <!-- Tabela -->
+                <div class="tabela-area">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Responsável</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaMovimentacoes">
+
+                            <tr>
+                                <td colspan="5" class="vazio">
+                                    Carregando movimentações...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="RegistroEstoquista.js"></script>
+
+</body>
+</html>

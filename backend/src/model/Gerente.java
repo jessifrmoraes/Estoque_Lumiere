@@ -1,3 +1,4 @@
+
 package model;
 
 import service.ProdutosService;
@@ -22,6 +23,12 @@ public class Gerente extends Usuario {
 
     // Comportamento exclusivo do gerente
     public boolean cadastrarProduto(Produto produto, ProdutosService produtosService) {
-        return produtosService.cadastrar(produto);
+
+        if (produto != null) {
+            produtosService.cadastrarProduto(produto);
+            return true;
+        }
+
+        return false;
     }
 }

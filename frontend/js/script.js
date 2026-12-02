@@ -5,54 +5,54 @@ formulario.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-        const login = document.getElementById("login").value.trim();
-            const senha = document.getElementById("senha").value;
+    const login = document.getElementById("login").value.trim();
+    const senha = document.getElementById("senha").value;
 
-                if (login === "" || senha === "") {
+    if (login === "" || senha === "") {
 
-                        mensagem.textContent = "Preencha todos os campos.";
-                                mensagem.style.color = "#6B3F46";
+        mensagem.textContent = "Preencha todos os campos.";
+        mensagem.style.color = "#6B3F46";
 
-                                        return;
-                                            }
+        return;
+    }
 
-                                                const dados = new URLSearchParams();
+    const dados = new URLSearchParams();
 
-                                                    dados.append("login", login);
-                                                        dados.append("senha", senha);
+    dados.append("login", login);
+    dados.append("senha", senha);
 
-                                                            try {
+    try {
 
-                                                                    const resposta = await fetch("/api/login", {
+        const resposta = await fetch("/api/login", {
 
-                                                                                method: "POST",
+            method: "POST",
 
-                                                                                            body: dados
+            body: dados
 
-                                                                                                    });
+        });
 
-                                                                                                            const usuario = await resposta.json();
+        const usuario = await resposta.json();
 
-                                                                                                                    if (resposta.ok) {
+        if (resposta.ok) {
 
-                                                                                                                                sessionStorage.setItem("nomeUsuario", usuario.nome);
-                                                                                                                                            sessionStorage.setItem("emailUsuario", usuario.email);
-                                                                                                                                                        sessionStorage.setItem("tipoUsuario", usuario.tipo);
+            sessionStorage.setItem("nomeUsuario", usuario.nome);
+            sessionStorage.setItem("emailUsuario", usuario.email);
+            sessionStorage.setItem("tipoUsuario", usuario.tipo);
 
-                                                                                                                                                                    window.location.href = "index.html";
+            window.location.href = "index.html";
 
-                                                                                                                                                                            } else {
+        } else {
 
-                                                                                                                                                                                        mensagem.textContent = "Login ou senha incorretos.";
-                                                                                                                                                                                                    mensagem.style.color = "#6B3F46";
+            mensagem.textContent = "Login ou senha incorretos.";
+            mensagem.style.color = "#6B3F46";
 
-                                                                                                                                                                                                            }
+        }
 
-                                                                                                                                                                                                                } catch (erro) {
+    } catch (erro) {
 
-                                                                                                                                                                                                                        mensagem.textContent = "Não foi possível conectar ao servidor.";
-                                                                                                                                                                                                                                mensagem.style.color = "#6B3F46";
+        mensagem.textContent = "Não foi possível conectar ao servidor.";
+        mensagem.style.color = "#6B3F46";
 
-                                                                                                                                                                                                                                    }
+    }
 
-                                                                                                                                                                                                                                    });
+});

@@ -1,57 +1,109 @@
-/* ===== HERANÇA (igual às classes Java) ===== */
+
 class Usuario {
   constructor(nome, login, senha) {
     this.nome = nome;
     this.login = login;
     this._senha = senha;
   }
-  getNome()  { return this.nome; }
-  getLogin() { return this.login; }
-  autenticar(senhaDigitada) { return this._senha === senhaDigitada; }
-  acessarSistema() { return "Sistema acessado por " + this.nome; }
+
+  getNome() {
+    return this.nome;
+  }
+
+  getLogin() {
+    return this.login;
+  }
+
+  autenticar(senhaDigitada) {
+    return this._senha === senhaDigitada;
+  }
+
+  acessarSistema() {
+    return "Sistema acessado por " + this.nome;
+  }
 }
 
 class Gerente extends Usuario {
-  acessarSistema() { return "[Gerente] " + super.acessarSistema(); }
+  acessarSistema() {
+    return "[Gerente] " + super.acessarSistema();
+  }
 }
 
 class Estoquista extends Usuario {
-  acessarSistema() { return "[Estoquista] " + super.acessarSistema(); }
+  acessarSistema() {
+    return "[Estoquista] " + super.acessarSistema();
+  }
 }
 
-/* Mesmos usuários do Main.java */
+/* Usuários do sistema */
 const usuarios = [
   new Gerente("Ana", "ana@email.com", "1234"),
   new Estoquista("Julia", "julia@email.com", "123")
 ];
 
-/* ===== Login ===== */
-const form   = document.getElementById("form-login");
-const msg    = document.getElementById("msg");
+/* Login */
+const form = document.getElementById("form-login");
+const msg = document.getElementById("msg");
 const campos = form.querySelectorAll("input");
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
-  campos.forEach(function (c) { c.removeAttribute("aria-invalid"); });
+
+  campos.forEach(function (c) {
+    c.removeAttribute("aria-invalid");
+  });
+
+  msg.textContent = "";
+  msg.className = "msg";
 
   const login = form.login.value.trim();
   const senha = form.senha.value;
 
+  // Verificar campos vazios
   if (!login || !senha) {
-    campos.forEach(function (c) { if (!c.value.trim()) c.setAttribute("aria-invalid", "true"); });
-    msg.className = "msg erro";
-    msg.textContent = "Preencha login e senha.";
+    campos.forEach(function (c) {
+      if (!c.value.trim()) {
+        c.setAttribute("aria-invalid", "true");
+      }
+    });
+
+    msg.textContent = "Preencha todos os campos.";
+    msg.classList.add("erro");
     return;
   }
 
-  const usuario = usuarios.find(function (u) { return u.getLogin() === login; });
+  // Procurar usuário
+  let usuarioEncontrado = null;
 
-  if (usuario && usuario.autenticar(senha)) {
-    msg.className = "msg ok";
-    msg.innerHTML = "<strong>Bem-vinda, " + usuario.getNome() + "!</strong>" + usuario.acessarSistema();
+  for (let i = 0; i < usuarios.length; i++) {
+    if (usuarios[i].getLogin() === login) {
+      usuarioEncontrado = usuarios[i];
+      break;
+    }
+  }
+
+  // Verificar login e senha
+  if (
+    usuarioEncontrado !== null &&
+    usuarioEncontrado.autenticar(senha)
+  ) {
+    sessionStorage.setItem("nomeUsuario", usuarioEncontrado.getNome());
+    sessionStorage.setItem("loginUsuario", usuarioEncontrado.getLogin());
+
+    // Direcionar conforme o perfil
+    if (usuarioEncontrado instanceof Estoquista) {
+      sessionStorage.setItem("tipoUsuario", "ESTOQUISTA");
+
+      window.location.href = "RegistroEstoquista/RegistroEstoquista.html";
+
+    } else if (usuarioEncontrado instanceof Gerente) {
+      sessionStorage.setItem("tipoUsuario", "GERENTE");
+
+      window.location.href = "index.html";
+    }
+
   } else {
-    campos.forEach(function (c) { c.setAttribute("aria-invalid", "true"); });
-    msg.className = "msg erro";
     msg.textContent = "Login ou senha incorretos.";
+    msg.classList.add("erro");
   }
 });

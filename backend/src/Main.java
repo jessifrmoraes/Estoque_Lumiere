@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import model.Estoquista;
 import model.Gerente;
 import model.Produto;
@@ -9,61 +9,57 @@ import service.ProdutosService;
 public class Main {
 
     public static void main(String[] args) {
+
         Gerente gerente = new Gerente("Ana", "ana@email.com", "1234");
         Estoquista estoquista = new Estoquista("Julia", "julia@email.com", "123");
 
-        ProdutosService produtosService = new ProdutosService(100);
+        ProdutosService produtosService = new ProdutosService();
         EstoqueService estoqueService = new EstoqueService(500);
 
-        // Login + polimorfismo: cada perfil responde do seu jeito
-        Usuario[] usuarios = { gerente, estoquista };
-        String[] senhas = { "1234", "123" };
+        // Login e polimorfismo
+        Usuario[] usuarios = {gerente, estoquista};
+
+        String[] senhas = {"1234", "123"};
+
         for (int i = 0; i < usuarios.length; i++) {
+
             if (usuarios[i].autenticar(senhas[i])) {
                 usuarios[i].exibirInformacoes();
                 usuarios[i].acessarSistema();
+                System.out.println();
             }
         }
 
-        // Gerente cadastra
-        gerente.cadastrarProduto(new Produto("Batom", 50, 10, 100), produtosService);
-        gerente.cadastrarProduto(new Produto("Base", 8), produtosService);
+        // Gerente cadastra produtos
+        gerente.cadastrarProduto(
+            new Produto("Batom", 50, 10, 100),
+            produtosService
+        );
 
+        gerente.cadastrarProduto(
+            new Produto("Base", 8, 2, 50),
+            produtosService
+        );
+
+        // Busca produtos
         Produto batom = produtosService.buscarPorNome("Batom");
         Produto base = produtosService.buscarPorNome("Base");
 
-        // Estoquista movimenta
+        // Estoquista registra entradas e saídas
         estoquista.registarEntrada(batom, 20, estoqueService);
         estoquista.registarSaida(batom, 5, estoqueService);
-        estoquista.registarSaida(base, 50, estoqueService);    // recusada
-        estoquista.registarEntrada(base, 200, estoqueService); // recusada
 
-        produtosService.listarProdutos();
+        estoquista.registarSaida(base, 50, estoqueService);
+        estoquista.registarEntrada(base, 200, estoqueService);
+
+        // Exibe produtos e movimentações
+        System.out.println("=== PRODUTOS ===");
+        for (Produto produto : produtosService.listarProdutos()) {
+            System.out.println(
+                produto.getNome() + " - Quantidade: " + produto.getQuantidade()
+            );
+        }
+
         estoqueService.exibirRelatorio();
     }
-=======
-public class Main {
-
-        public static void main(String[] args) {
-
-                Gerente gerente = new Gerente("Ana", "ana@email.com", "1234");
-
-                        Estoquista estoquista = new Estoquista("Julai", "julia@emial.com", "123");
-
-                                ProdutosService produtos = new ProdutosService();
-
-                                        EstoqueService estoque = new EstoqueService(500);
-
-                                                Usuario[] usuarios = {gerente, estoquista};
-
-                                                        for (int i = 0; i < usuarios.length; i++) {
-
-                                                                    usuarios[i].exibirInformacoes();
-                                                                                usuarios[i].acessarSistema();
-
-                                                                                            System.out.println();
-                                                                                                    }
-                                                                                                        }
-                                                                                                        }
->>>>>>> 88d414905a72f404922eddf58f57444b104a77fb
 }

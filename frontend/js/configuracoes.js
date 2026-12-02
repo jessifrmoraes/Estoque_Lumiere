@@ -4,46 +4,46 @@ function carregarPerfil() {
 
     const nome = sessionStorage.getItem("nomeUsuario");
 
-        const email = sessionStorage.getItem("emailUsuario");
+    const email = sessionStorage.getItem("emailUsuario");
 
-            const tipo = sessionStorage.getItem("tipoUsuario");
+    const tipo = sessionStorage.getItem("tipoUsuario");
 
-                if (!nome || !email || !tipo) {
+    if (!nome || !email || !tipo) {
 
-                        window.location.href = "login.html";
+        window.location.href = "login.html";
 
-                                return;
+        return;
 
-                                    }
+    }
 
-                                        document.getElementById("nomeUsuario").value = nome;
+    document.getElementById("nomeUsuario").value = nome;
 
-                                            document.getElementById("emailUsuario").value = email;
+    document.getElementById("emailUsuario").value = email;
 
-                                                document.getElementById("tipoUsuario").value = tipo;
+    document.getElementById("tipoUsuario").value = tipo;
 
-                                                }
+}
 
-                                                // ENCERRAR SESSAO
+// ENCERRAR SESSAO
 
-                                                function sair() {
+function sair() {
 
-                                                    sessionStorage.clear();
+    sessionStorage.clear();
 
-                                                        window.location.href = "login.html";
+    window.location.href = "login.html";
 
-                                                        }
+}
 
-                                                        const botaoSair = document.querySelector(".sair a");
+const botaoSair = document.querySelector(".sair a");
 
-                                                        botaoSair.addEventListener("click", function (event) {
+botaoSair.addEventListener("click", function (event) {
 
-                                                            event.preventDefault();
+    event.preventDefault();
 
-                                                                sair();
+    sair();
 
-                                                                });
+});
 
-                                                                // INICIAR PAGINA
+// INICIAR PAGINA
 
-                                                                carregarPerfil();
+carregarPerfil();

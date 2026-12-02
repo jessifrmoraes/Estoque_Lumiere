@@ -1,76 +1,85 @@
+
+package service;
+
 import java.util.ArrayList;
+
+import model.Produto;
 
 public class ProdutosService {
 
     private ArrayList<Produto> produtos = new ArrayList<>();
 
-        // CREATE - Cadastrar produto
-            public void cadastrarProduto(Produto produto) {
-                    produtos.add(produto);
-                        }
+    // CREATE - Cadastrar produto
+    public void cadastrarProduto(Produto produto) {
+        produtos.add(produto);
+    }
 
-                            // READ - Listar produtos
-                                public ArrayList<Produto> listarProdutos() {
-                                        return produtos;
-                                            }
+    // READ - Listar produtos
+    public ArrayList<Produto> listarProdutos() {
+        return produtos;
+    }
 
-                                                // READ - Buscar produto pelo nome
-                                                    public Produto buscarProduto(String nome) {
+    // READ - Buscar produto pelo nome
+    public Produto buscarProduto(String nome) {
 
-                                                            for (Produto produto : produtos) {
-                                                                        if (produto.getNome().equalsIgnoreCase(nome)) {
-                                                                                        return produto;
-                                                                                                    }
-                                                                                                            }
+        for (Produto produto : produtos) {
+            if (produto.getNome().equalsIgnoreCase(nome)) {
+                return produto;
+            }
+        }
 
-                                                                                                                    return null;
-                                                                                                                        }
+        return null;
+    }
 
-                                                                                                                            // UPDATE - Editar produto
-                                                                                                                                public boolean editarProduto(String nome, String novoNome,
-                                                                                                                                                                 int quantidade, int estoqueMinimo,
-                                                                                                                                                                                                  int estoqueMaximo) {
+    // Método para manter compatibilidade com Main
+    public Produto buscarPorNome(String nome) {
+        return buscarProduto(nome);
+    }
 
-                                                                                                                                                                                                          Produto produto = buscarProduto(nome);
+    // UPDATE - Editar produto
+    public boolean editarProduto(String nome, String novoNome,
+            int quantidade, int estoqueMinimo,
+            int estoqueMaximo) {
 
-                                                                                                                                                                                                                  if (produto != null) {
+        Produto produto = buscarProduto(nome);
 
-                                                                                                                                                                                                                              produto.setNome(novoNome);
-                                                                                                                                                                                                                                          produto.setQuantidade(quantidade);
-                                                                                                                                                                                                                                                      produto.setEstoqueMinimo(estoqueMinimo);
-                                                                                                                                                                                                                                                                  produto.setEstoqueMaximo(estoqueMaximo);
+        if (produto != null) {
+            produto.setNome(novoNome);
+            produto.setQuantidade(quantidade);
+            produto.setEstoqueMinimo(estoqueMinimo);
+            produto.setEstoqueMaximo(estoqueMaximo);
 
-                                                                                                                                                                                                                                                                              return true;
-                                                                                                                                                                                                                                                                                      }
+            return true;
+        }
 
-                                                                                                                                                                                                                                                                                              return false;
-                                                                                                                                                                                                                                                                                                  }
+        return false;
+    }
 
-                                                                                                                                                                                                                                                                                                      // DELETE - Excluir produto
-                                                                                                                                                                                                                                                                                                          public boolean excluirProduto(String nome) {
+    // DELETE - Excluir produto
+    public boolean excluirProduto(String nome) {
 
-                                                                                                                                                                                                                                                                                                                  Produto produto = buscarProduto(nome);
+        Produto produto = buscarProduto(nome);
 
-                                                                                                                                                                                                                                                                                                                          if (produto != null) {
-                                                                                                                                                                                                                                                                                                                                      produtos.remove(produto);
-                                                                                                                                                                                                                                                                                                                                                  return true;
-                                                                                                                                                                                                                                                                                                                                                          }
+        if (produto != null) {
+            produtos.remove(produto);
+            return true;
+        }
 
-                                                                                                                                                                                                                                                                                                                                                                  return false;
-                                                                                                                                                                                                                                                                                                                                                                      }
+        return false;
+    }
 
-                                                                                                                                                                                                                                                                                                                                                                          // Listar produtos abaixo do estoque minimo
-                                                                                                                                                                                                                                                                                                                                                                              public ArrayList<Produto> listarEstoqueBaixo() {
+    // Listar produtos abaixo do estoque mínimo
+    public ArrayList<Produto> listarEstoqueBaixo() {
 
-                                                                                                                                                                                                                                                                                                                                                                                      ArrayList<Produto> estoqueBaixo = new ArrayList<>();
+        ArrayList<Produto> estoqueBaixo = new ArrayList<>();
 
-                                                                                                                                                                                                                                                                                                                                                                                              for (Produto produto : produtos) {
+        for (Produto produto : produtos) {
 
-                                                                                                                                                                                                                                                                                                                                                                                                          if (produto.getQuantidade() < produto.getEstoqueMinimo()) {
-                                                                                                                                                                                                                                                                                                                                                                                                                          estoqueBaixo.add(produto);
-                                                                                                                                                                                                                                                                                                                                                                                                                                      }
-                                                                                                                                                                                                                                                                                                                                                                                                                                              }
+            if (produto.getQuantidade() < produto.getEstoqueMinimo()) {
+                estoqueBaixo.add(produto);
+            }
+        }
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                      return estoqueBaixo;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                          }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                          }
+        return estoqueBaixo;
+    }
+}

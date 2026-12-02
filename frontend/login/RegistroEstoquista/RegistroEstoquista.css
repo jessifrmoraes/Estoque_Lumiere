@@ -1,0 +1,291 @@
+
+/* CORES DO SISTEMA */
+:root {
+    --vinho: #5a3522;
+    --painel: #f1d6c5;
+    --campo: #f7e1d5;
+    --rosa: #c98e8e;
+    --fundo: #f8f1ed;
+    --texto: #3e2a1f;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+
+/* TELA PRINCIPAL */
+.tela {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+.menu {
+    background-color: var(--vinho);
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo img {
+    width: 100%;
+    max-width: 180px;
+}
+
+.menu nav a {
+    display: block;
+    padding: 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.menu nav a.ativo {
+    background-color: #805b48;
+}
+
+.usuario {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.usuario p {
+    font-weight: bold;
+}
+
+/* BOTÃO SAIR */
+#btn-sair {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--painel);
+    color: var(--vinho);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CONTEÚDO */
+.conteudo {
+    padding: 35px;
+    min-width: 0;
+}
+
+.cabecalho h1 {
+    color: var(--vinho);
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.cabecalho p {
+    color: var(--texto);
+}
+
+/* FORMULÁRIO E HISTÓRICO */
+.formulario-area,
+.historico-area {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.formulario-area h2,
+.historico-area h2 {
+    color: var(--vinho);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+#formMovimentacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+#formMovimentacao .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 180px;
+}
+
+#formMovimentacao .campo label {
+    font-weight: bold;
+    color: var(--vinho);
+}
+
+#formMovimentacao .campo input,
+#formMovimentacao .campo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c8cc;
+    border-radius: 7px;
+    background-color: var(--campo);
+    font-size: 14px;
+}
+
+#formMovimentacao .campo input:focus,
+#formMovimentacao .campo select:focus,
+.busca input:focus {
+    outline: 2px solid var(--rosa);
+}
+
+/* BOTÃO REGISTRAR */
+.botao-registrar {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--vinho);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-registrar:hover {
+    opacity: 0.9;
+}
+
+/* MENSAGEM */
+#mensagem {
+    width: 100%;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* FILTROS */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.abas {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.aba {
+    padding: 9px 15px;
+    border: 1px solid var(--vinho);
+    border-radius: 7px;
+    background-color: white;
+    color: var(--vinho);
+    cursor: pointer;
+}
+
+.aba.ativo {
+    background-color: var(--vinho);
+    color: white;
+}
+
+.busca input {
+    padding: 10px;
+    border: 1px solid #d8c8cc;
+    border-radius: 7px;
+    background-color: var(--campo);
+}
+
+/* TABELA */
+.tabela-area {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eadbd4;
+}
+
+th {
+    background-color: var(--vinho);
+    color: white;
+}
+
+.vazio {
+    text-align: center;
+    padding: 25px;
+}
+
+/* TIPOS DE MOVIMENTAÇÃO */
+.tipo.entrada {
+    color: #26734d;
+    background-color: #e2f3e9;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.tipo.saida {
+    color: #b42318;
+    background-color: #fce8e6;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 860px) {
+
+    .tela {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        padding: 15px;
+    }
+
+    .logo img {
+        max-width: 130px;
+    }
+
+    .conteudo {
+        padding: 20px;
+    }
+
+    #formMovimentacao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formMovimentacao .campo {
+        width: 100%;
+    }
+
+    .barra {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .busca input {
+        width: 100%;
+    }
+}
