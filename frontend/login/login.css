@@ -1,0 +1,185 @@
+:root {
+  --marrom: #5a3522;         /* painel da marca e botão */
+  --marrom-escuro: #3e2a1f;  /* títulos, textos e ícones */
+  --rose: #c98e8e;           /* placeholder e foco do teclado */
+  --painel: #f1d6c5;         /* fundo do lado direito */
+  --campo: #f7e1d5;          /* fundo dos campos */
+  --erro: #8a2f3d;           /* mensagens e bordas de erro */
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  color: var(--marrom-escuro);
+  background: var(--painel);
+}
+
+/* ---------- 3. Layout em duas colunas ---------- */
+.tela {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100%;
+}
+
+/* ---------- 4. Lado esquerdo: logo ---------- */
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: var(--marrom);
+}
+
+.logo-imagem {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+}
+
+/* ---------- 5. Lado direito: formulário ---------- */
+.acesso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--painel);
+}
+
+form {
+  width: min(100%, 380px);
+}
+
+.cabecalho {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 40px);
+}
+
+.cabecalho p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ---------- 6. Campos (ícone + input) ---------- */
+form .campo {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* label escondido na tela, mas lido por leitores de tela */
+form .campo label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+form .campo .icone-campo {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+form .campo input {
+  width: 100%;
+  height: 50px;
+  padding: 0 22px 0 56px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--campo);
+  font: inherit;
+  font-size: 16px;
+  color: var(--marrom-escuro);
+}
+
+input::placeholder {
+  color: var(--rose);
+  opacity: 1;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--marrom);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+/* ---------- 7. Botão Entrar ---------- */
+button[type="submit"] {
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--marrom);
+  color: #f8f5ef;
+  cursor: pointer;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 18px;
+  transition: filter 0.2s;
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.15);
+}
+
+button[type="submit"]:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* ---------- 8. Mensagens de erro e sucesso ---------- */
+.msg {
+  min-height: 22px;
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.msg.erro {
+  color: var(--erro);
+}
+
+.msg.ok strong {
+  display: block;
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+/* ---------- 9. Celular (telas até 760px) ---------- */
+@media (max-width: 760px) {
+  .tela {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .marca {
+    padding: 32px 24px;
+  }
+}

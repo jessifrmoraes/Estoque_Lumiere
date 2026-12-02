@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Lumière Beauty</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Serif+Display&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="tela">
+
+  <!-- Lado esquerdo: marca -->
+  <section class="marca" aria-label="Lumière Beauty">
+    <img
+      src="../imagens/logo-lumiere.png"
+      alt="Logo Lumière Beauty — Beleza que ilumina"
+      class="logo-imagem">
+  </section>
+
+  <!-- Lado direito: formulário -->
+  <section class="acesso">
+    <form id="form-login" novalidate>
+      <div class="cabecalho">
+        <h1>Bem-vinda de volta</h1>
+        <p>Acesse com o seu login e senha.</p>
+      </div>
+
+      <div class="campo">
+        <label for="login">Login</label>
+        <img src="../imagens/icone-usuario.png" alt="" class="icone-campo">
+        <input id="login" name="login" type="email" placeholder="Login" autocomplete="username" required>
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <img src="../imagens/icone-senha.png" alt="" class="icone-campo">
+        <input id="senha" name="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit">Entrar</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</main>
+<script src="login.js"></script>
+</body>
+</html>
