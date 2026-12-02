@@ -1,54 +1,46 @@
 public class Produto {
-    private String nome;
-    private int quantidade;
-    private int EstoqueMinimo;
-    private int EstoqueMaximo;
-            
 
+        private String nome;
+            private int quantidade;
+                private int EstoqueMinimo;
+                    private int EstoqueMaximo;
 
-    public Produto(String nome, int quantidade, int EstoqueMinimo, int EstoqueMaximo) {
-        this.nome = nome;
-        this.quantidade = quantidade;
-        this.EstoqueMinimo = EstoqueMinimo;
-        this.EstoqueMaximo = EstoqueMaximo;
+                        public Produto(String nome, int quantidade, int EstoqueMinimo, int EstoqueMaximo) {
+                                this.nome = nome;
+                                        this.quantidade = quantidade;
+                                                this.EstoqueMinimo = EstoqueMinimo;
+                                                        this.EstoqueMaximo = EstoqueMaximo;
+                                                            }
 
-    }
+                                                                public String getNome() {
+                                                                        return nome;
+                                                                            }
 
-    // Construtor sobrecarregado (padrao: minimo 10, maximo 100)
-    public Produto(String nome, int quantidade) {
-        this(nome, quantidade, 10, 100);
-    }
+                                                                                public void setNome(String nome) {
+                                                                                        this.nome = nome;
+                                                                                            }
 
-    public boolean estaAbaixoDoMinimo() {
-        return quantidade < EstoqueMinimo;
-    }
+                                                                                                public int getQuantidade() {
+                                                                                                        return quantidade;
+                                                                                                            }
 
-    public String getNome() {
-        return nome;
-    }
+                                                                                                                public void setQuantidade(int quantidade) {
+                                                                                                                        this.quantidade = quantidade;
+                                                                                                                            }
 
-    public int getQuantidade() {
-        return quantidade;
-    }
+                                                                                                                                public int getEstoqueMinimo() {
+                                                                                                                                        return EstoqueMinimo;
+                                                                                                                                            }
 
-    public void setQuantidade(int quantidade) {
-        this.quantidade = quantidade;
-    }
+                                                                                                                                                public void setEstoqueMinimo(int EstoqueMinimo) {
+                                                                                                                                                        this.EstoqueMinimo = EstoqueMinimo;
+                                                                                                                                                            }
 
-    public int getEstoqueMinimo() {
-        return EstoqueMinimo;
-    }
+                                                                                                                                                                public int getEstoqueMaximo() {
+                                                                                                                                                                        return EstoqueMaximo;
+                                                                                                                                                                            }
 
-    public int getEstoqueMaximo() {
-        return EstoqueMinimo;
-    }
-
-    public void exibirResumo() {
-        String alerta = estaAbaixoDoMinimo() ? " [ALERTA: ESTOQUE MINIMO]" : " [OK]";
-        System.out.println(nome + " | Qtd: " + quantidade +
-                " | Min: " + EstoqueMinimo + " | Max: " + EstoqueMaximo + alerta);
-
-   
-}
-}
-
+                                                                                                                                                                                public void setEstoqueMaximo(int EstoqueMaximo) {
+                                                                                                                                                                                        this.EstoqueMaximo = EstoqueMaximo;
+                                                                                                                                                                                            }
+                                                                                                                                                                                            }
