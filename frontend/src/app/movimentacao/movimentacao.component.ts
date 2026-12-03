@@ -44,7 +44,7 @@ export class MovimentacaoComponent implements OnInit {
       return;
     }
 
-    if (this.tipoUsuario === 'estoquista') {
+    if (this.tipoUsuario === 'estoquista' || this.tipoUsuario === 'gerente') {
       this.listarProdutos();
     }
 
@@ -76,7 +76,7 @@ export class MovimentacaoComponent implements OnInit {
 
   registrar() {
 
-    if (this.tipoUsuario !== 'estoquista') {
+    if (this.tipoUsuario !== 'estoquista' && this.tipoUsuario !== 'gerente') {
       return;
     }
 

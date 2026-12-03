@@ -16,10 +16,14 @@ export class MovimentacaoService {
   }
 
   registrar(produto: string, tipo: string, quantidade: number) {
+
+    const email = sessionStorage.getItem('emailUsuario') || '';
+
     const dados = new HttpParams()
       .set('produto', produto)
       .set('tipo', tipo)
-      .set('quantidade', quantidade);
+      .set('quantidade', quantidade)
+      .set('responsavel', email);
 
     return this.http.post(this.url, dados);
   }

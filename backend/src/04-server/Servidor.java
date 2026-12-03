@@ -267,17 +267,32 @@ public class Servidor {
                 int quantidade = Integer.parseInt(
                     dados.get("quantidade"));
 
+                String emailResponsavel = dados.getOrDefault("responsavel", "");
+
+                Usuario responsavel = null;
+
+                for (Usuario usuario : usuarios) {
+                    if (usuario.getLogin().equalsIgnoreCase(emailResponsavel)) {
+                        responsavel = usuario;
+                    }
+                }
+
+                if (responsavel == null) {
+                    mensagem(exchange, 400, "Usuario invalido");
+                    return;
+                }
+
                 boolean resultado = false;
 
                 if (tipo.equalsIgnoreCase("Entrada")) {
 
                     resultado = movimentacaoController.registrarEntrada(
-                        produto, quantidade, estoquista);
+                        produto, quantidade, responsavel);
 
                 } else if (tipo.equalsIgnoreCase("Saída")) {
 
                     resultado = movimentacaoController.registrarSaida(
-                        produto, quantidade, estoquista);
+                        produto, quantidade, responsavel);
 
                 } else {
 
