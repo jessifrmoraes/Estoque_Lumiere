@@ -1,0 +1,166 @@
+<app-menu-lateral></app-menu-lateral>
+
+<main class="conteudo-movimentacao">
+
+  <h1>Movimentação</h1>
+
+  <p class="subtitulo">
+    Controle de entradas e saídas de produtos
+  </p>
+
+  <section class="painel-movimentacao"
+           *ngIf="tipoUsuario === 'estoquista'">
+
+    <h2>Registrar movimentação</h2>
+
+    <form (ngSubmit)="registrar()">
+
+      <div class="campos-movimentacao">
+
+        <div class="campo">
+
+          <label>Produto</label>
+
+          <select name="produto" [(ngModel)]="produto" required>
+
+            <option value="">Selecione um produto</option>
+
+            <option
+              *ngFor="let item of listaProdutos"
+              [value]="item.nome">
+
+              {{ item.nome }} - Estoque: {{ item.quantidade }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="campo">
+
+          <label>Tipo de movimentação</label>
+
+          <select name="tipo" [(ngModel)]="tipo">
+
+            <option value="Entrada">Entrada</option>
+
+            <option value="Saída">Saída</option>
+
+          </select>
+
+        </div>
+
+        <div class="campo">
+
+          <label>Quantidade</label>
+
+          <input
+            type="number"
+            name="quantidade"
+            [(ngModel)]="quantidade"
+            min="1"
+            step="1"
+            required>
+
+        </div>
+
+      </div>
+
+      <button type="submit" class="botao-principal">
+        Registrar movimentação
+      </button>
+
+    </form>
+
+  </section>
+
+  <p class="mensagem">{{ mensagem }}</p>
+
+  <section class="painel-movimentacao">
+
+    <h2>Histórico de movimentações</h2>
+
+    <div class="area-pesquisa">
+
+      <input
+        type="text"
+        [(ngModel)]="pesquisa"
+        placeholder="Pesquisar produto">
+
+      <select [(ngModel)]="filtroTipo">
+
+        <option value="Todos">Todos os tipos</option>
+
+        <option value="Entrada">Entrada</option>
+
+        <option value="Saída">Saída</option>
+
+      </select>
+
+      <button
+        type="button"
+        class="botao-principal"
+        (click)="pesquisar()">
+
+        Pesquisar
+
+      </button>
+
+    </div>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Produto</th>
+          <th>Tipo</th>
+          <th>Quantidade</th>
+          <th>Data</th>
+          <th>Responsável</th>
+          <th>Observação</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of listaFiltrada">
+
+          <td>{{ item.produto }}</td>
+
+          <td>
+
+            <span
+              class="status"
+              [class.entrada]="item.tipo == 'Entrada'"
+              [class.saida]="item.tipo == 'Saída'">
+
+              {{ item.tipo }}
+
+            </span>
+
+          </td>
+
+          <td>{{ item.quantidade }}</td>
+
+          <td>{{ item.data }}</td>
+
+          <td>{{ item.responsavel }}</td>
+
+          <td>{{ item.observacao }}</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="listaFiltrada.length == 0">
+      Nenhuma movimentação encontrada.
+    </p>
+
+  </section>
+
+</main>

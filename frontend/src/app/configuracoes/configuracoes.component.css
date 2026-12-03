@@ -1,0 +1,64 @@
+.conteudo-configuracoes {
+    margin-left: 240px;
+    padding: 30px;
+    min-height: 100vh;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+    box-sizing: border-box;
+}
+
+.conteudo-configuracoes h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    color: #8C6A53;
+    margin-bottom: 25px;
+}
+
+.painel-configuracoes {
+    background-color: white;
+    border: 1px solid #DCC6B3;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.painel-configuracoes h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.campos-configuracoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCC6B3;
+    border-radius: 8px;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+    box-sizing: border-box;
+}
+
+.informacoes-sistema h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #8C6A53;
+    margin-bottom: 15px;
+}
+
+.informacoes-sistema p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}

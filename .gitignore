@@ -1,0 +1,13 @@
+# Java
+backend/bin/
+*.class
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+
+# Arquivos temporários
+*.log
+.DS_Store

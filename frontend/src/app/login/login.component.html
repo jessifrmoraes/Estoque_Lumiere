@@ -1,0 +1,48 @@
+<div class="tela-login">
+
+  <div class="marca-login">
+
+    <div class="simbolo">✧</div>
+
+    <h1>LUMIÈRE</h1>
+    <h2>BEAUTY</h2>
+
+    <p>Sistema de Controle de Estoque</p>
+
+  </div>
+
+  <div class="area-login">
+
+    <form class="formulario-login" (ngSubmit)="entrar()">
+
+      <h2>Bem-vinda!</h2>
+
+      <p>Acesse sua conta para continuar.</p>
+
+      <label for="email">E-mail</label>
+
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Digite seu e-mail">
+
+      <label for="senha">Senha</label>
+
+      <input
+        id="senha"
+        type="password"
+        name="senha"
+        [(ngModel)]="senha"
+        placeholder="Digite sua senha">
+
+      <button type="submit">Entrar</button>
+
+      <p class="mensagem-login">{{ mensagem }}</p>
+
+    </form>
+
+  </div>
+
+</div>

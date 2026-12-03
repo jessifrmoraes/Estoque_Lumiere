@@ -1,0 +1,80 @@
+<app-menu-lateral></app-menu-lateral>
+
+<main class="conteudo-configuracoes">
+
+  <h1>Configurações</h1>
+
+  <p class="subtitulo">
+    Informações do usuário e do sistema
+  </p>
+
+  <section class="painel-configuracoes">
+
+    <h2>Meu perfil</h2>
+
+    <div class="campos-configuracoes">
+
+      <div class="campo">
+
+        <label>Nome</label>
+
+        <input
+          type="text"
+          [value]="nome"
+          readonly>
+
+      </div>
+
+      <div class="campo">
+
+        <label>E-mail</label>
+
+        <input
+          type="email"
+          [value]="email"
+          readonly>
+
+      </div>
+
+      <div class="campo">
+
+        <label>Perfil de acesso</label>
+
+        <input
+          type="text"
+          [value]="tipo"
+          readonly>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="painel-configuracoes">
+
+    <h2>Sobre o sistema</h2>
+
+    <div class="informacoes-sistema">
+
+      <h3>Lumière Beauty</h3>
+
+      <p>Sistema de Controle de Estoque de Maquiagem</p>
+
+      <p><strong>Versão:</strong> 1.0</p>
+
+      <p><strong>Instituição:</strong> SENAC</p>
+
+      <p><strong>Curso:</strong> Análise e Desenvolvimento de Sistemas</p>
+
+      <p><strong>Disciplina:</strong> Algoritmos II</p>
+
+      <p><strong>Back-end:</strong> Java</p>
+
+      <p><strong>Front-end:</strong> Angular, HTML, CSS e TypeScript</p>
+
+    </div>
+
+  </section>
+
+</main>

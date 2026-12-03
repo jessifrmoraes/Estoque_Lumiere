@@ -1,0 +1,75 @@
+.menu-lateral {
+    width: 240px;
+    height: 100vh;
+    background-color: #3E2A1F;
+    color: #DCC6B3;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.marca-menu {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.simbolo-menu {
+    font-size: 45px;
+    color: #D4AF93;
+}
+
+.marca-menu h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin: 8px 0;
+}
+
+.marca-menu p {
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+/* PERFIL DO USUARIO */
+
+.perfil-usuario {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-top: 1px solid #8C6A53;
+    border-bottom: 1px solid #8C6A53;
+}
+
+.perfil-usuario p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* MENU DE NAVEGACAO */
+
+.menu-lateral nav a,
+.menu-lateral nav button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: #DCC6B3;
+    text-decoration: none;
+    text-align: left;
+    font-size: 15px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.menu-lateral nav a:hover,
+.menu-lateral nav button:hover,
+.menu-lateral nav a.ativo {
+    background-color: #8C6A53;
+    color: white;
+}

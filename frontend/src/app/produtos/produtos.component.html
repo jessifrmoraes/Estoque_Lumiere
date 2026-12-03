@@ -1,0 +1,187 @@
+<app-menu-lateral></app-menu-lateral>
+
+<main class="conteudo-produtos">
+
+  <h1>Produtos</h1>
+
+  <p class="subtitulo">
+    Cadastro e gerenciamento dos produtos em estoque
+  </p>
+
+  <section class="painel-produtos"
+           *ngIf="tipoUsuario === 'gerente'">
+
+    <h2 *ngIf="!editando">Cadastrar produto</h2>
+
+    <h2 *ngIf="editando">Editar produto</h2>
+
+    <form (ngSubmit)="salvar()">
+
+      <div class="campos-produto">
+
+        <div class="campo">
+          <label>Nome do produto</label>
+
+          <input
+            type="text"
+            name="nome"
+            [(ngModel)]="produto.nome"
+            placeholder="Nome do produto"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Quantidade atual</label>
+
+          <input
+            type="number"
+            name="quantidade"
+            [(ngModel)]="produto.quantidade"
+            min="0"
+            step="1"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Estoque mínimo</label>
+
+          <input
+            type="number"
+            name="estoqueMinimo"
+            [(ngModel)]="produto.estoqueMinimo"
+            min="0"
+            step="1"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Estoque máximo</label>
+
+          <input
+            type="number"
+            name="estoqueMaximo"
+            [(ngModel)]="produto.estoqueMaximo"
+            min="0"
+            step="1"
+            required>
+        </div>
+
+      </div>
+
+      <button type="submit" class="botao-principal">
+
+        <span *ngIf="!editando">Cadastrar produto</span>
+
+        <span *ngIf="editando">Salvar alterações</span>
+
+      </button>
+
+      <button
+        *ngIf="editando"
+        type="button"
+        class="botao-secundario"
+        (click)="limpar()">
+
+        Cancelar
+
+      </button>
+
+    </form>
+
+  </section>
+
+  <p class="mensagem">{{ mensagem }}</p>
+
+  <section class="painel-produtos">
+
+    <h2>Produtos cadastrados</h2>
+
+    <div class="area-pesquisa">
+
+      <input
+        type="text"
+        [(ngModel)]="pesquisa"
+        placeholder="Pesquisar produto">
+
+      <button
+        type="button"
+        class="botao-principal"
+        (click)="pesquisar()">
+
+        Pesquisar
+
+      </button>
+
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Quantidade</th>
+          <th>Estoque mínimo</th>
+          <th>Estoque máximo</th>
+          <th>Status</th>
+          <th *ngIf="tipoUsuario === 'gerente'">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of listaFiltrada">
+
+          <td>{{ item.nome }}</td>
+
+          <td>{{ item.quantidade }}</td>
+
+          <td>{{ item.estoqueMinimo }}</td>
+
+          <td>{{ item.estoqueMaximo }}</td>
+
+          <td>
+            <span
+              class="status"
+              [class.status-baixo]="item.quantidade < item.estoqueMinimo"
+              [class.status-excesso]="item.quantidade > item.estoqueMaximo">
+
+              {{ verificarStatus(item) }}
+
+            </span>
+          </td>
+
+          <td *ngIf="tipoUsuario === 'gerente'">
+
+            <button
+              type="button"
+              class="botao-editar"
+              (click)="editar(item)">
+
+              Editar
+
+            </button>
+
+            <button
+              type="button"
+              class="botao-excluir"
+              (click)="excluir(item.nome)">
+
+              Excluir
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="listaFiltrada.length == 0">
+      Nenhum produto encontrado.
+    </p>
+
+  </section>
+
+</main>

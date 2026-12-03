@@ -1,0 +1,114 @@
+<app-menu-lateral></app-menu-lateral>
+
+<main class="conteudo-dashboard">
+
+  <h1>Dashboard</h1>
+
+  <p class="subtitulo">Visão geral do estoque</p>
+
+  <p>{{ mensagem }}</p>
+
+  <div class="indicadores">
+
+    <div class="indicador">
+      <p>Total de produtos</p>
+      <h2>{{ totalProdutos }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Entradas</p>
+      <h2>{{ totalEntradas }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Saídas</p>
+      <h2>{{ totalSaidas }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Estoque baixo</p>
+      <h2>{{ estoqueBaixo }}</h2>
+    </div>
+
+  </div>
+
+  <div class="graficos-dashboard">
+
+    <section class="painel-dashboard">
+
+      <h2>Movimentação de estoque</h2>
+
+      <p>Entradas: {{ totalEntradas }}</p>
+
+      <div class="barra-fundo">
+        <div class="barra-entrada"
+             [style.width.%]="percentualEntradas">
+        </div>
+      </div>
+
+      <p>Saídas: {{ totalSaidas }}</p>
+
+      <div class="barra-fundo">
+        <div class="barra-saida"
+             [style.width.%]="percentualSaidas">
+        </div>
+      </div>
+
+    </section>
+
+    <section class="painel-dashboard">
+
+      <h2>Estoque atual</h2>
+
+      <div class="total-estoque">
+        {{ totalUnidades }}
+      </div>
+
+      <p>Unidades disponíveis em estoque</p>
+
+    </section>
+
+  </div>
+
+  <section class="painel-dashboard">
+
+    <h2>Alertas de estoque baixo</h2>
+
+    <p *ngIf="produtosEstoqueBaixo.length == 0">
+      Nenhum produto com estoque baixo.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Quantidade atual</th>
+          <th>Estoque mínimo</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let produto of produtosEstoqueBaixo">
+
+          <td>{{ produto.nome }}</td>
+
+          <td>{{ produto.quantidade }}</td>
+
+          <td>{{ produto.estoqueMinimo }}</td>
+
+          <td>
+            <span class="status-baixo">Estoque baixo</span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+</main>

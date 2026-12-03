@@ -1,0 +1,126 @@
+<app-menu-lateral></app-menu-lateral>
+
+<main class="conteudo-relatorios">
+
+  <h1>Relatórios</h1>
+
+  <p class="subtitulo">
+    Acompanhamento e análise do estoque
+  </p>
+
+  <div class="indicadores">
+
+    <div class="indicador">
+      <p>Total de produtos</p>
+      <h2>{{ totalProdutos }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Total de unidades</p>
+      <h2>{{ totalUnidades }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Abaixo do mínimo</p>
+      <h2>{{ abaixoMinimo }}</h2>
+    </div>
+
+    <div class="indicador">
+      <p>Acima do máximo</p>
+      <h2>{{ acimaMaximo }}</h2>
+    </div>
+
+  </div>
+
+  <section class="painel-relatorios">
+
+    <h2>Gerar relatório</h2>
+
+    <form (ngSubmit)="gerarRelatorio()">
+
+      <div class="campo">
+
+        <label>Tipo de relatório</label>
+
+        <select
+          name="tipoRelatorio"
+          [(ngModel)]="tipoRelatorio">
+
+          <option value="geral">Relatório geral</option>
+
+          <option value="baixo">Estoque baixo</option>
+
+          <option value="excesso">Estoque em excesso</option>
+
+          <option value="normal">Estoque normal</option>
+
+        </select>
+
+      </div>
+
+      <button type="submit" class="botao-principal">
+        Gerar relatório
+      </button>
+
+    </form>
+
+    <p class="mensagem">{{ mensagem }}</p>
+
+  </section>
+
+  <section class="painel-relatorios">
+
+    <h2>Resultado do relatório</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Produto</th>
+          <th>Quantidade atual</th>
+          <th>Estoque mínimo</th>
+          <th>Estoque máximo</th>
+          <th>Status</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let produto of listaProdutos">
+
+          <td>{{ produto.nome }}</td>
+
+          <td>{{ produto.quantidade }}</td>
+
+          <td>{{ produto.estoqueMinimo }}</td>
+
+          <td>{{ produto.estoqueMaximo }}</td>
+
+          <td>
+
+            <span
+              class="status"
+              [class.status-baixo]="produto.quantidade < produto.estoqueMinimo"
+              [class.status-excesso]="produto.quantidade > produto.estoqueMaximo">
+
+              {{ verificarStatus(produto) }}
+
+            </span>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="listaProdutos.length == 0">
+      Nenhum produto encontrado neste relatório.
+    </p>
+
+  </section>
+
+</main>

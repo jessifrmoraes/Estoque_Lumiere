@@ -1,0 +1,50 @@
+<aside class="menu-lateral">
+
+  <div class="marca-menu">
+    <div class="simbolo-menu">✧</div>
+    <h2>LUMIÈRE</h2>
+    <p>BEAUTY</p>
+  </div>
+
+  <div class="perfil-usuario">
+    <p>{{ nomeUsuario }}</p>
+
+    <p *ngIf="tipoUsuario === 'gerente'">
+      Gerente
+    </p>
+
+    <p *ngIf="tipoUsuario === 'estoquista'">
+      Estoquista
+    </p>
+  </div>
+
+  <nav>
+
+    <a routerLink="/dashboard" routerLinkActive="ativo">
+      Dashboard
+    </a>
+
+    <a routerLink="/movimentacao" routerLinkActive="ativo">
+      Movimentação
+    </a>
+
+    <a routerLink="/produtos" routerLinkActive="ativo">
+      Produtos
+    </a>
+
+    <a *ngIf="tipoUsuario === 'gerente'"
+       routerLink="/relatorios" routerLinkActive="ativo">
+      Relatórios
+    </a>
+
+    <a routerLink="/configuracoes" routerLinkActive="ativo">
+      Configurações
+    </a>
+
+    <button type="button" (click)="sair()">
+      Sair
+    </button>
+
+  </nav>
+
+</aside>

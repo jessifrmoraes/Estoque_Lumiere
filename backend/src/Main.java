@@ -1,24 +1,25 @@
+import java.io.IOException;
+
 public class Main {
 
-        public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
-                Gerente gerente = new Gerente("Ana", "ana@email.com", "1234");
+        Gerente gerente = new Gerente(
+            "Ana", "ana@email.com", "1234");
 
-                        Estoquista estoquista = new Estoquista("Julai", "julia@emial.com", "123");
+        Estoquista estoquista = new Estoquista(
+            "Julia", "julia@email.com", "123");
 
-                                ProdutosService produtos = new ProdutosService();
+        Usuario[] usuarios = {gerente, estoquista};
 
-                                        EstoqueService estoque = new EstoqueService(500);
+        for (int i = 0; i < usuarios.length; i++) {
 
-                                                Usuario[] usuarios = {gerente, estoquista};
+            usuarios[i].exibirInformacoes();
+            usuarios[i].acessarSistema();
 
-                                                        for (int i = 0; i < usuarios.length; i++) {
+            System.out.println();
+        }
 
-                                                                    usuarios[i].exibirInformacoes();
-                                                                                usuarios[i].acessarSistema();
-
-                                                                                            System.out.println();
-                                                                                                    }
-                                                                                                        }
-                                                                                                        }
+        Servidor.main(args);
+    }
 }
